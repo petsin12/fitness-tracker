@@ -1,0 +1,1341 @@
+/* =========================================================
+   FITNESS TRACKER
+   Responsive dashboard layout and components
+
+   Mobile-first: base rules target small screens, and
+   min-width media queries add the wider layouts.
+   Breakpoints: 480px, 640px, 1024px
+   ========================================================= */
+
+
+/* =========================================================
+   DESIGN TOKENS
+   Every color below is taken from the original stylesheet.
+   ========================================================= */
+
+:root {
+    /* Surfaces */
+    --color-page: #0b0c10;
+    --color-panel: #16171d;
+    --color-card: #1e2028;
+    --color-card-focus: #20232b;
+    --color-card-hover: #2a2f3a;
+    --color-input: #1e222b;
+
+    /* Borders */
+    --color-border: #2a2c35;
+    --color-border-hover: #363b47;
+    --color-border-input: #3a3f4b;
+
+    /* Text */
+    --color-text: #f5f5f5;
+    --color-text-muted: #8b93a8;
+    --color-text-dim: #6b7280;
+
+    /* Accents */
+    --color-green: #22c55e;
+    --color-green-hover: #1daf50;
+    --color-green-soft: rgba(34, 197, 94, 0.15);
+    --color-slate: #94a3b8;
+    --color-slate-soft: rgba(148, 163, 184, 0.15);
+
+    /* Page layout */
+    --container-max: 80rem;      /* Tailwind max-w-7xl; scales with the root font size below */
+    --gutter: 1rem;              /* px-4 */
+    --page-pad-y: 1rem;
+    --panel-pad-x: 1rem;
+    --panel-pad-y: 1.25rem;
+
+    /* Vertical rhythm */
+    --space-section: 1.5rem;     /* between dashboard sections */
+    --space-related: 1rem;       /* between related controls */
+    --space-tight: 0.75rem;      /* between items inside a group */
+
+    /* Controls: inputs and buttons share one height */
+    --control-height: 2.875rem;  /* 46px */
+
+    /* Shape */
+    --radius-panel: 16px;
+    --radius-card: 14px;
+    --radius-field: 10px;
+    --radius-pill: 9999px;
+}
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background-color: var(--color-page);
+
+    /* Fluid root size: 16px up to 1280px wide, growing to 24px on very
+       large screens. Everything is sized in rem, so the whole UI (text,
+       buttons, spacing and the container cap) scales with the screen. */
+    font-size: clamp(1rem, 0.5vw + 0.6rem, 1.5rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    padding: var(--page-pad-y) var(--gutter);
+
+    /* Dark background always covers the full viewport height */
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+
+    background-color: var(--color-page);
+    color: var(--color-text);
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   Fluid on small screens, capped at max-w-5xl on wide ones.
+   ========================================================= */
+
+.main-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: var(--panel-pad-y) var(--panel-pad-x);
+
+    background-color: var(--color-panel);
+    border-radius: var(--radius-panel);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-related);
+
+    margin: 0 0 0.5rem;
+}
+
+.header h1 {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   PREMIUM BADGE
+   ========================================================= */
+
+.premium-badge {
+    flex-shrink: 0;
+
+    padding: 0.25rem 0.75rem;
+
+    background-color: var(--color-green-soft);
+    color: var(--color-green);
+
+    border-radius: var(--radius-pill);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+
+/* =========================================================
+   SUBTITLE
+   ========================================================= */
+
+.subtitle {
+    margin: 0 0 var(--space-section);
+
+    text-align: center;
+
+    color: var(--color-text-dim);
+
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   STAT CARDS
+   Weekly goal + streak
+   ========================================================= */
+
+.stat-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-tight);
+
+    width: 100%;
+    margin: 0 0 var(--space-section);
+}
+
+.card {
+    min-width: 0;
+
+    margin: 0;
+    padding: 1.125rem;
+
+    background-color: var(--color-card);
+
+    border-radius: var(--radius-card);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-label {
+    margin-bottom: 0.25rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.card-value {
+    color: var(--color-text);
+
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   FORM FIELDS
+   ---------------------------------------------------------
+   1) Generic fields, shared with the other pages.
+   2) .input-field, the dashboard field. It is written as
+      "input.input-field" as well so it out-ranks the generic
+      rule. Previously input[type="number"] silently
+      overrode .input-field's padding and margin.
+   ========================================================= */
+
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+    width: 100%;
+
+    padding: 12px;
+    margin: 10px 0;
+
+    background-color: var(--color-input);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-field);
+
+    font-family: inherit;
+
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus {
+    border-color: var(--color-green);
+    outline: none;
+}
+
+.input-field,
+input.input-field {
+    display: block;
+
+    width: 100%;
+    height: var(--control-height);
+
+    margin: 0;
+    padding: 0 1rem;
+
+    background-color: var(--color-input);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-field);
+
+    font-family: inherit;
+    font-size: 1rem;            /* 16px prevents iOS zoom-on-focus */
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.input-field::placeholder {
+    color: var(--color-text-dim);
+}
+
+.input-field:focus,
+input.input-field:focus {
+    border-color: var(--color-green);
+    background-color: var(--color-card-focus);
+}
+
+
+/* =========================================================
+   BUTTONS
+   Pill-shaped, auto width, comfortable padding.
+   Full width only on small screens (see .goal-form and
+   .button-group), or on demand with .button-block.
+   ========================================================= */
+
+.button-primary,
+.button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    min-height: var(--control-height);
+
+    margin: 0;
+    padding: 0.75rem 1.5rem;        /* py-3 px-6 */
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+
+    font-family: inherit;
+    font-size: 0.875rem;            /* text-sm */
+    font-weight: 500;               /* font-medium */
+    line-height: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+/* Primary */
+
+.button-primary {
+    padding-inline: 2rem;           /* px-8 */
+
+    background-color: var(--color-green);
+    color: #ffffff;
+
+    border-color: var(--color-green);
+}
+
+/* Secondary */
+
+.button-secondary {
+    background-color: var(--color-card);
+    color: var(--color-text);
+
+    border-color: var(--color-border);
+}
+
+/* Hover: only on devices that can actually hover */
+
+@media (hover: hover) {
+    .button-primary:hover {
+        background-color: var(--color-green-hover);
+        border-color: var(--color-green-hover);
+        transform: translateY(-1px);
+    }
+
+    .button-secondary:hover {
+        background-color: var(--color-card-hover);
+        border-color: var(--color-border-hover);
+        transform: translateY(-1px);
+    }
+}
+
+/* Pressed (declared after :hover so it wins) */
+
+.button-primary:active,
+.button-secondary:active {
+    transform: scale(0.98);
+}
+
+/* Keyboard focus */
+
+.button-primary:focus-visible,
+.button-secondary:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+}
+
+/* Disabled */
+
+.button-primary:disabled,
+.button-secondary:disabled,
+.button-primary[aria-disabled="true"],
+.button-secondary[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* Opt-in full-width button (any page) */
+
+.button-block {
+    display: flex;
+    width: 100%;
+}
+
+
+/* =========================================================
+   GOAL FORM + BUTTON GROUP
+   ---------------------------------------------------------
+   <form class="goal-form">   input.input-field + button
+   <div class="button-group"> the row of action buttons
+   Both stack on mobile and sit in a row from 640px up.
+   ========================================================= */
+
+.goal-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-tight);
+
+    margin: 0 0 var(--space-related);
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-tight);
+
+    margin: 0 0 var(--space-section);
+}
+
+/*
+   Fallbacks for markup that has not been wrapped yet.
+   They only apply when .goal-form / .button-group are absent.
+*/
+
+/* Plain <form>: space the field, its button, and what follows */
+.main-container > form:not(.goal-form) {
+    margin-bottom: var(--space-related);
+}
+
+form:not(.goal-form) > .input-field + .button-primary {
+    margin-top: var(--space-tight);
+}
+
+/* Buttons placed directly inside .main-container: keep them evenly spaced */
+.main-container > .button-primary,
+.main-container > .button-secondary {
+    margin: 0 var(--space-tight) var(--space-tight) 0;
+}
+
+
+/* =========================================================
+   RECENT WORKOUTS
+   ========================================================= */
+
+.recent-workouts {
+    width: 100%;
+
+    margin: 0;
+    padding: 1.25rem;
+
+    background-color: var(--color-card);
+
+    border-radius: var(--radius-card);
+}
+
+.recent-workouts h2 {
+    margin: 0 0 0.75rem;
+
+    color: var(--color-text);
+
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* =========================================================
+   WORKOUT LIST
+   ========================================================= */
+
+.workout-list {
+    width: 100%;
+}
+
+.workout-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-related);
+
+    width: 100%;
+    min-height: 3.25rem;
+
+    padding: 0.625rem 0;
+
+    border-bottom: 1px solid var(--color-border);
+}
+
+.workout-row:last-child {
+    border-bottom: none;
+}
+
+/* Lets long workout names wrap instead of pushing the badge out */
+.workout-row > :first-child {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   WORKOUT INFORMATION
+   ========================================================= */
+
+.workout-name {
+    margin-bottom: 2px;
+
+    color: var(--color-text);
+
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.workout-date {
+    color: var(--color-text-dim);
+
+    font-size: 0.75rem;
+    line-height: 1.35;
+}
+
+
+/* =========================================================
+   STATUS BADGES
+   ========================================================= */
+
+.status-badge {
+    flex-shrink: 0;
+
+    padding: 0.25rem 0.625rem;
+
+    border-radius: var(--radius-pill);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.status-completed {
+    background-color: var(--color-green-soft);
+    color: var(--color-green);
+}
+
+.status-other {
+    background-color: var(--color-slate-soft);
+    color: var(--color-slate);
+}
+
+
+/* =========================================================
+   EMPTY WORKOUT STATE
+   ========================================================= */
+
+.empty-workouts {
+    padding: 0.75rem 0;
+}
+
+.empty-workouts p {
+    margin: 0;
+
+    color: var(--color-text-dim);
+
+    font-size: 0.875rem;
+}
+
+
+/* =========================================================
+   OLD / OPTIONAL HOME CLASSES
+   Kept so existing templates keep working.
+   ========================================================= */
+
+.home-container {
+    width: 100%;
+    max-width: var(--container-max);
+
+    margin: 0 auto;
+    padding: 1.25rem;
+}
+
+.weekly-goal {
+    margin-bottom: 1.25rem;
+}
+
+.add-workout-btn {
+    display: flex;
+    width: fit-content;
+
+    margin: 1.25rem auto;
+
+    text-decoration: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE: 480px and up
+   Two-column stat cards
+   ========================================================= */
+
+@media (min-width: 480px) {
+
+    .stat-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE: 640px and up (Tailwind "sm")
+   Controls move into rows and buttons size to their content
+   ========================================================= */
+
+@media (min-width: 640px) {
+
+    :root {
+        --gutter: 1.5rem;        /* px-6 */
+        --page-pad-y: 1.5rem;
+        --panel-pad-x: 2rem;
+        --panel-pad-y: 1.75rem;
+        --space-tight: 1rem;
+        --radius-panel: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.25rem;
+    }
+
+    .card-value {
+        font-size: 1.5rem;
+    }
+
+    .input-field,
+    input.input-field {
+        font-size: 0.875rem;
+    }
+
+    .goal-form {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .button-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .recent-workouts {
+        padding: 1.5rem;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE: 1024px and up (Tailwind "lg")
+   More breathing room on widescreen displays
+   ========================================================= */
+
+@media (min-width: 1024px) {
+
+    :root {
+        --page-pad-y: 2.5rem;
+        --panel-pad-x: 2.5rem;
+        --panel-pad-y: 2.25rem;
+        --space-section: 2rem;
+    }
+
+    .header h1 {
+        font-size: 1.375rem;
+    }
+
+    .card {
+        padding: 1.375rem 1.5rem;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+    :root {
+        --panel-pad-x: 0.875rem;
+    }
+
+    .premium-badge {
+        padding: 0.25rem 0.5625rem;
+        font-size: 0.625rem;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .button-primary,
+    .button-secondary,
+    .input-field {
+        transition: none;
+    }
+
+    .button-primary:hover,
+    .button-secondary:hover,
+    .button-primary:active,
+    .button-secondary:active {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   ADD WORKOUT PAGE  (templates/add_session.html)
+   ---------------------------------------------------------
+   Every selector starts with .add-session-container or
+   .add-session-form (or is ".add-session-container + a"),
+   so nothing here can affect the homepage.
+   Reuses the :root tokens and the .button-primary /
+   .button-secondary / .button-group classes defined above.
+   ========================================================= */
+
+
+/* ---------- Main panel ---------- */
+
+.add-session-container {
+    width: 100%;
+    max-width: 54rem;                       /* about 864px, scales with the site's rem */
+    margin: 0 auto;
+    padding: var(--panel-pad-y) var(--panel-pad-x);
+
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-panel);
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.4),      /* same drop shadow as the homepage panel */
+        0 0 32px var(--color-green-soft);   /* soft green glow */
+}
+
+/* Same typography as the homepage title, centered.
+   Add "text-transform: none;" if you prefer normal case. */
+.add-session-container h1 {
+    margin: 0 0 var(--space-section);
+    text-align: center;
+    color: var(--color-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.add-session-container h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+/* ---------- Form basics ---------- */
+
+.add-session-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-related);
+}
+
+/* The template has a <br> after every input. Spacing is handled
+   by the grid/flex layouts below, so the <br> tags are hidden. */
+.add-session-form br {
+    display: none;
+}
+
+.add-session-form label {
+    display: block;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+/* Mirrors the homepage .input-field look. Also covers the weight and
+   repetition inputs that JavaScript creates later. */
+.add-session-form input[type="text"],
+.add-session-form input[type="number"],
+.add-session-form input[type="date"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: var(--control-height);
+    margin: 0;
+    padding: 0 1rem;
+
+    background-color: var(--color-input);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-input);
+    border-radius: var(--radius-field);
+
+    font-family: inherit;
+    font-size: 1rem;                        /* 16px prevents iOS zoom-on-focus */
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.add-session-form input[type="date"] {
+    color-scheme: dark;                     /* dark calendar icon and picker */
+}
+
+.add-session-form input::placeholder {
+    color: var(--color-text-dim);
+}
+
+.add-session-form input[type="text"]:focus,
+.add-session-form input[type="number"]:focus,
+.add-session-form input[type="date"]:focus {
+    border-color: var(--color-green);
+    background-color: var(--color-card-focus);
+}
+
+
+/* ---------- Workout details ---------- */
+/* Mobile: one column. Desktop (640px+): see the media query. */
+
+.add-session-form .form-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem var(--space-tight);       /* row gap, column gap */
+}
+
+/* Extra space above every label except the first (stacked layout) */
+.add-session-form .form-section > label ~ label {
+    margin-top: 0.625rem;
+}
+
+.add-session-form .form-divider {
+    flex-shrink: 0;
+    height: 1px;
+    margin: 0.25rem 0;
+    background-color: var(--color-border);
+}
+
+
+/* ---------- Exercises ---------- */
+
+/* Table-like box. Every .exercise (including ones added by
+   JavaScript) becomes one row inside it. */
+.add-session-form #exercises {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.add-session-form .exercise {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem var(--space-tight);
+    padding: var(--space-related);
+}
+
+.add-session-form .exercise + .exercise {
+    border-top: 1px solid var(--color-border);
+}
+
+.add-session-form .exercise > label ~ label {
+    margin-top: 0.625rem;
+}
+
+/* Weight x repetitions rows created by updateSets() */
+.add-session-form .set-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.625rem;
+}
+
+.add-session-form .set-details:empty {
+    display: none;
+}
+
+.add-session-form .set-details > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);         /* colors the "x" between the inputs */
+    font-size: 0.875rem;
+}
+
+.add-session-form .set-details > div > label {
+    grid-column: 1 / -1;                    /* label on its own row on mobile */
+}
+
+.add-session-form .set-details > div > input {
+    padding: 0 0.75rem;
+}
+
+
+/* ---------- Buttons ---------- */
+/* Colors, hover and focus come from .button-primary / .button-secondary. */
+
+.add-session-form .button-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-tight);
+    margin: 0.5rem 0 0;
+}
+
+.add-session-form .button-group > button {
+    flex: 0 1 auto;                         /* size to content, never stretch */
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* ---------- Back link (the <a> right after the panel) ---------- */
+
+.add-session-container + a {
+    display: block;
+    width: 100%;
+    max-width: 54rem;                       /* keep equal to the panel's max-width */
+    margin: var(--space-related) auto 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.add-session-container + a:hover,
+.add-session-container + a:focus-visible {
+    color: var(--color-green);
+    text-decoration: underline;
+}
+
+
+/* ---------- 640px and up ---------- */
+
+@media (min-width: 640px) {
+
+    .add-session-container h1 {
+        font-size: 1.25rem;
+    }
+
+    .add-session-form input[type="text"],
+    .add-session-form input[type="number"],
+    .add-session-form input[type="date"] {
+        font-size: 0.875rem;
+    }
+
+    /* Workout details: date | name, then muscle groups full width */
+    .add-session-form .form-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .add-session-form .form-section label[for="date"]          { grid-column: 1;      grid-row: 1; }
+    .add-session-form .form-section #date                      { grid-column: 1;      grid-row: 2; }
+    .add-session-form .form-section label[for="name"]          { grid-column: 2;      grid-row: 1; margin-top: 0; }
+    .add-session-form .form-section #name                      { grid-column: 2;      grid-row: 2; }
+    .add-session-form .form-section label[for="muscle_groups"] { grid-column: 1 / -1; grid-row: 3; }
+    .add-session-form .form-section #muscle_groups             { grid-column: 1 / -1; grid-row: 4; }
+
+    /* Exercises: name (wider) | sets, set rows underneath */
+    .add-session-form .exercise {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .add-session-form .exercise > label[for="exercise_name"]   { grid-column: 1;      grid-row: 1; }
+    .add-session-form .exercise > input[name="exercise_name"]  { grid-column: 1;      grid-row: 2; }
+    .add-session-form .exercise > label[for="sets"]            { grid-column: 2;      grid-row: 1; margin-top: 0; }
+    .add-session-form .exercise > input[name="sets"]           { grid-column: 2;      grid-row: 2; }
+    .add-session-form .exercise > .set-details                 { grid-column: 1 / -1; grid-row: 3; }
+
+    /* Set rows: label | weight | x | repetitions on one line */
+    .add-session-form .set-details > div {
+        grid-template-columns: 5rem minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .add-session-form .set-details > div > label {
+        grid-column: auto;
+    }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .add-session-form input,
+    .add-session-container + a {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   WORKOUT HISTORY PAGE  (templates/history.html)
+   ---------------------------------------------------------
+   Every selector starts with .history-page, so nothing here
+   can affect the homepage or the add-workout page.
+   Reuses the :root tokens defined at the top of this file.
+   Mobile-first: 480px puts the button beside the title,
+   640px adds more padding.
+   ========================================================= */
+
+
+/* ---------- Page container and heading ---------- */
+
+.history-page {
+    width: 100%;
+    max-width: 54rem;                       /* same width as the add-workout panel */
+    margin: 0 auto;
+}
+
+.history-page .history-heading {
+    margin: 0 0 var(--space-section);
+}
+
+.history-page h1 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.history-page .history-subtitle {
+    margin: 0.375rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+
+/* ---------- Workout cards ---------- */
+
+.history-page .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-related);
+}
+
+.history-page .workout {
+    min-width: 0;
+    padding: 1rem;
+
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+/* Mobile: title and date, then the button full width underneath */
+.history-page .workout-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-tight);
+    cursor: pointer;
+}
+
+/* Lets long workout names wrap instead of pushing the button out */
+.history-page .workout-info {
+    min-width: 0;
+}
+
+.history-page .history-card-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.history-page .history-card-date {
+    margin: 0.125rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+
+/* ---------- Show / hide button ---------- */
+/* Label and arrow are updated by toggleDetails() through
+   aria-expanded: arrow points down when collapsed, up when open. */
+
+.history-page .history-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    min-height: 2.5rem;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.5rem 1.25rem;
+
+    background-color: transparent;
+    color: var(--color-green);
+    border: 1px solid var(--color-green);
+    border-radius: var(--radius-pill);
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-align: center;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.history-page .history-toggle-icon {
+    flex-shrink: 0;
+}
+
+.history-page .history-toggle[aria-expanded="true"] .history-toggle-icon {
+    transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+    .history-page .history-toggle:hover {
+        background-color: var(--color-green-soft);
+        border-color: var(--color-green-hover);
+    }
+}
+
+.history-page .history-toggle:active {
+    background-color: var(--color-green-soft);
+}
+
+.history-page .history-toggle:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+}
+
+
+/* ---------- Expanded details ---------- */
+/* Hidden until toggleDetails() sets an inline display value. */
+
+.history-page .workout-details {
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ---------- Exercise table ---------- */
+/* The wrapper scrolls sideways if a table is ever wider than the
+   card, so the page itself never scrolls sideways. */
+
+.history-page .history-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.history-page .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.history-page .history-table th,
+.history-page .history-table td {
+    padding: 0.625rem 0.375rem;
+    text-align: left;
+    vertical-align: top;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+/* Column headings */
+.history-page .history-table thead th {
+    padding-top: 0;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Subtle dividers between rows; the exercise name spans its own sets */
+.history-page .history-table tbody th,
+.history-page .history-table tbody td {
+    border-top: 1px solid var(--color-border);
+}
+
+.history-page .history-table tbody:first-of-type th,
+.history-page .history-table tbody:first-of-type tr:first-child td {
+    border-top: 0;
+}
+
+/* Exercise name */
+.history-page .history-table tbody th {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Outer edges flush with the card content: the first column lines up
+   with the title, the last with the button. Written with higher
+   specificity so the 640px padding below does not undo it. */
+.history-page .history-table thead th:first-child,
+.history-page .history-table tbody th {
+    padding-left: 0;
+}
+
+.history-page .history-table tr > :last-child {
+    padding-right: 0;
+}
+
+/* Weight and repetitions: right-aligned numbers */
+.history-page .history-table .history-num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Secondary information: set number and the kg unit */
+.history-page .history-table .history-muted {
+    color: var(--color-text-muted);
+}
+
+.history-page .history-empty {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+
+/* ---------- Back link ---------- */
+
+.history-page .history-back {
+    display: inline-block;
+    margin-top: var(--space-section);
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.history-page .history-back:hover,
+.history-page .history-back:focus-visible {
+    color: var(--color-green);
+    text-decoration: underline;
+}
+
+.history-page .history-back:focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+
+/* ---------- 480px and up: button sits to the right of the title ---------- */
+
+@media (min-width: 480px) {
+
+    .history-page .workout-header {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--space-related);
+    }
+
+    .history-page .history-toggle {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+
+/* ---------- 640px and up ---------- */
+
+@media (min-width: 640px) {
+
+    .history-page h1 {
+        font-size: 1.75rem;
+    }
+
+    .history-page .workout {
+        padding: 1.25rem 1.5rem;
+    }
+
+    .history-page .history-card-title {
+        font-size: 1.125rem;
+    }
+
+    .history-page .history-table th,
+    .history-page .history-table td {
+        padding: 0.75rem 1rem;
+    }
+
+    .history-page .history-table thead th {
+        font-size: 0.8125rem;
+    }
+
+    /* Fixed data columns so every card's table lines up; the exercise
+       name takes the remaining width. Widths are read from the heading row. */
+    .history-page .history-table {
+        table-layout: fixed;
+    }
+
+    .history-page .history-table thead th:nth-child(2) { width: 5rem; }
+    .history-page .history-table thead th:nth-child(3) { width: 7rem; }
+    .history-page .history-table thead th:nth-child(4) { width: 8rem; }
+}
+
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .history-page .history-toggle,
+    .history-page .history-back {
+        transition: none;
+    }
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Добавяне на Тренировъчна Сесия</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="add-session-container">
+        <h1>Добавяне на Тренировъчна Сесия</h1>
+        <form method="POST" class="add-session-form">
+
+        <script>
+            function updateSets(input) {
+                const setDetailsDiv = input.parentElement.querySelector('.set-details');
+                setDetailsDiv.innerHTML = '';
+                const numberOfSets = input.value;
+                for (let i = 0; i < numberOfSets; i++) {
+                    const setDiv = document.createElement('div');
+                    setDiv.innerHTML = `
+                        <label>Серия ${i + 1}:</label>
+                        <input type="number" name="weight" placeholder="Тегло (кг)" required>
+                        x
+                        <input type="number" name="repetitions" placeholder="Повторения" required><br>
+                    `;
+                    setDetailsDiv.appendChild(setDiv);
+                }
+            }
+
+            function updateSets(input) {
+                const setDetailsDiv = input.parentElement.querySelector('.set-details');
+                setDetailsDiv.innerHTML = '';
+                const numberOfSets = input.value;
+                for (let i = 0; i < numberOfSets; i++) {
+                    const setDiv = document.createElement('div');
+                    setDiv.innerHTML = `
+                        <label>Серия ${i + 1}:</label>
+                        <input type="number" name="weight" placeholder="Тегло (кг)" required>
+                        x
+                        <input type="number" name="repetitions" placeholder="Повторения" required><br>
+                    `;
+                    setDetailsDiv.appendChild(setDiv);
+                }
+            }
+
+            function addExercise() {
+                const exerciseDiv = document.createElement('div');
+                exerciseDiv.classList.add('exercise');
+                exerciseDiv.innerHTML = `
+                    <label for="exercise_name">Име на упражнение:</label>
+                    <input type="text" name="exercise_name" required><br>
+
+                    <label for="sets">Серии:</label>
+                    <input type="number" name="sets" min="1" required onchange="updateSets(this)"><br>
+                    <div class="set-details"></div>
+                `;
+                document.getElementById('exercises').appendChild(exerciseDiv);
+            }
+            function removeLastExercise() {
+                const exercisesDiv = document.getElementById('exercises');
+                if (exercisesDiv.children.length > 1) {
+                    exercisesDiv.removeChild(exercisesDiv.lastChild);
+                }
+            }
+        </script>
+            <div class="form-section">
+                <label for="date">Дата на тренировка:</label>
+                <input type="date" id="date" name="date" required><br>
+
+                <label for="name">Име на тренировка:</label>
+                <input type="text" id="name" name="name" required><br>
+
+                <label for="muscle_groups">Мускулни групи:</label>
+                <input type="text" id="muscle_groups" name="muscle_groups" required><br>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <h2>Упражнения</h2>
+            <div id="exercises">
+                <div class="exercise">
+                    <label for="exercise_name">Име на упражнение:</label>
+                    <input type="text" name="exercise_name" required><br>
+
+                    <label for="sets">Серии:</label>
+                    <input type="number" name="sets" min="1" required onchange="updateSets(this)"><br>
+                    <div class="set-details"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="button-secondary" onclick="addExercise()">Добави още упражнение</button>
+                <button type="button" class="button-secondary" onclick="removeLastExercise()">Премахни последното упражнение</button>
+                <button type="submit" class="button-primary">Добави сесия</button>
+            </div>
+        </form>
+    </div>
+    <a href="{{ url_for('index') }}">Назад към началната страница</a>
+</body>
+</html>

@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fitness Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="main-container">
+
+        <header class="header">
+            <h1>Fitness Tracker</h1>
+            <span class="premium-badge">Premium</span>
+        </header>
+
+        <p class="subtitle">Your progress. Your discipline.</p>
+
+        <section class="stat-cards">
+            <div class="card">
+                <div class="card-label">Седмична цел</div>
+                <div class="card-value">{{ current_week_workouts }} / {{ weekly_goal }}</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">Текущ streak</div>
+                <div class="card-value">{{ streak }} седмици</div>
+            </div>
+        </section>
+
+        <form class="goal-form" method="post" action="{{ url_for('index') }}">
+            <input
+                class="input-field"
+                type="number"
+                name="weekly_goal"
+                min="1"
+                max="14"
+                value="{{ weekly_goal }}"
+                placeholder="Промени седмичната цел"
+                aria-label="Седмична цел"
+                required
+            >
+            <button class="button-primary" type="submit">Запази целта</button>
+        </form>
+
+        <div class="button-group">
+            <a class="button-primary" href="{{ url_for('add_session') }}">+ Добави тренировка</a>
+            <a class="button-secondary" href="{{ url_for('history') }}">📜 История на тренировките</a>
+        </div>
+
+        <section class="recent-workouts">
+            <h2>Последни тренировки</h2>
+
+            <div class="workout-list">
+                {% for workout in sessions[:9] %}
+                    <div class="workout-row">
+                        <div>
+                            <div class="workout-name">{{ workout.name }}</div>
+                            <div class="workout-date">{{ workout.date }}</div>
+                        </div>
+                    </div>
+                {% else %}
+                    <p>Все още няма записани тренировки.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

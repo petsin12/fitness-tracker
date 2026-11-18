@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>История на тренировките</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="history-page">
+        <header class="history-heading">
+            <h1>История на тренировките</h1>
+            <p class="history-subtitle">Прегледай тренировките си и резултатите</p>
+        </header>
+
+        <div id="workout-history" class="history-list">
+            {% for workout in workouts %}
+                <article class="workout">
+                    <div class="workout-header" onclick="toggleDetails(this)">
+                        <div class="workout-info">
+                            <h2 class="history-card-title">{{ workout.name }}</h2>
+                            <p class="history-card-date"><time datetime="{{ workout.date }}">{{ workout.date }}</time></p>
+                        </div>
+                        <button type="button" class="history-toggle" aria-expanded="false" aria-controls="workout-details-{{ workout.id }}">
+                            <span class="history-toggle-label">Покажи тренировката</span>
+                            <svg class="history-toggle-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">
+                                <path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="workout-details" id="workout-details-{{ workout.id }}">
+                        {% if workout.exercises %}
+                            <div class="history-table-wrap">
+                                <table class="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Упражнение</th>
+                                            <th scope="col">Серия</th>
+                                            <th scope="col" class="history-num">Тежест</th>
+                                            <th scope="col" class="history-num">Повторения</th>
+                                        </tr>
+                                    </thead>
+                                    {% for exercise in workout.exercises %}
+                                        {# weight and repetitions are stored as comma-separated strings, one value per set #}
+                                        {% set weights = (exercise.weight or '').split(',') %}
+                                        {% set repetitions = (exercise.repetitions or '').split(',') %}
+                                        {# never drop an exercise: always render at least one row #}
+                                        {% set set_count = [exercise.sets or 0, 1]|max %}
+                                        <tbody>
+                                            {% for i in range(set_count) %}
+                                                {% set weight = (weights[i] if i < weights|length else '')|trim %}
+                                                {% set reps = (repetitions[i] if i < repetitions|length else '')|trim %}
+                                                <tr>
+                                                    {% if loop.first %}
+                                                        <th scope="rowgroup" rowspan="{{ set_count }}">{{ exercise.name }}</th>
+                                                    {% endif %}
+                                                    <td class="history-muted">{{ i + 1 }}</td>
+                                                    <td class="history-num">{% if weight %}{{ weight }} <span class="history-muted">кг</span>{% else %}—{% endif %}</td>
+                                                    <td class="history-num">{{ reps or '—' }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    {% endfor %}
+                                </table>
+                            </div>
+                        {% else %}
+                            <p class="history-empty">Няма записани упражнения.</p>
+                        {% endif %}
+                    </div>
+                </article>
+            {% else %}
+                <p class="history-empty">Все още няма записани тренировки.</p>
+            {% endfor %}
+        </div>
+
+        <a class="history-back" href="{{ url_for('index') }}">Назад към началната страница</a>
+    </main>
+
+    <script>
+        function toggleDetails(header) {
+            const details = header.nextElementSibling;
+            const button = header.querySelector('button');
+            const label = button.querySelector('.history-toggle-label');
+            if (details.style.display === "none" || details.style.display === "") {
+                details.style.display = "block";
+                label.textContent = "Скрий тренировката";
+                button.setAttribute('aria-expanded', 'true');
+            } else {
+                details.style.display = "none";
+                label.textContent = "Покажи тренировката";
+                button.setAttribute('aria-expanded', 'false');
+            }
+        }
+    </script>
+</body>
+</html>
